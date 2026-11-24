@@ -92,3 +92,33 @@ O projeto já está configurado com `vercel.json` e a Vercel Function `api/index
 2. Importe o repositório `gabriellousada/SiteNaNuvem`.
 3. A Vercel detectará automaticamente o framework **Vite** e as rotas `/api/*` via `vercel.json` (opcionalmente defina a variável de ambiente `JWT_SECRET`).
 4. Clique em **Deploy** — em ~1 minuto tanto o frontend quanto todas as rotas `/api/*` estarão no ar!
+
+---
+
+## 7. Testes End-to-End (E2E) com Selenium WebDriver
+
+O projeto inclui uma suíte de **6 testes E2E automatizados no navegador** usando **Selenium WebDriver** (`tests/e2e/selenium.test.js`), que sobe automaticamente o frontend React compilado (`dist/`) junto com o backend Express + SQLite em memória e testa fluxos reais de ponta a ponta:
+
+- **E2E-01**: Rejeição de login inválido e login válido como `Gerente (ADMIN)`;
+- **E2E-02 (T1)**: Seleção de item no cardápio, checkout e emissão do modal de comprovante (`FICHA #...`);
+- **E2E-03 (T2)**: Cadastro de novo produto pelo `ADMIN` e confirmação na tabela;
+- **E2E-04 (T3)**: Reposição de estoque e conferência no histórico;
+- **E2E-05 (T4 e T5)**: Consulta à Carteira Unifor e avanço de pedido para `Pronto para Retirada`;
+- **E2E-06 (RBAC)**: Logout, login como `Caixa (OPERADOR)` e validação de aviso RBAC + bloqueio `HTTP 403` em T2.
+
+### Como executar os testes Selenium
+
+```powershell
+# 1. Gere o build do frontend (caso ainda não tenha gerado)
+npm run build
+
+# 2. Execute em modo headless (padrão, Chrome)
+npm run test:e2e
+
+# 3. Execute abrindo o navegador visível (ideal para demonstração)
+$env:HEADLESS='false'; npm run test:e2e
+
+# 4. Opcional: usar Microsoft Edge ou testar direto na URL da Vercel
+$env:SELENIUM_BROWSER='edge'; npm run test:e2e
+$env:E2E_BASE_URL='https://seu-app.vercel.app'; npm run test:e2e
+```
