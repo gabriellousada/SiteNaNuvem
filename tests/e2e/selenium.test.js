@@ -72,8 +72,22 @@ async function createWebDriver() {
 async function waitAndClick(driver, locator) {
   const el = await driver.wait(until.elementLocated(locator), TIMEOUT_MS);
   await driver.wait(until.elementIsVisible(el), TIMEOUT_MS);
+  await driver.executeScript("arguments[0].scrollIntoView({ block: 'center' });", el);
   await el.click();
   return el;
+}
+
+async function waitForTextMatch(driver, locator, regex) {
+  const el = await driver.wait(until.elementLocated(locator), TIMEOUT_MS);
+  await driver.wait(until.elementIsVisible(el), TIMEOUT_MS);
+  await driver.wait(async () => {
+    try {
+      return regex.test(await el.getText());
+    } catch {
+      return false;
+    }
+  }, TIMEOUT_MS);
+  return el.getText();
 }
 
 describe('Suite E2E com Selenium WebDriver — PDV Cantina Unifor (React + Node.js REST + SQLite)', () => {
@@ -185,8 +199,8 @@ describe('Suite E2E com Selenium WebDriver — PDV Cantina Unifor (React + Node.
     await waitAndClick(driver, By.xpath("//button[contains(., 'Fila de Pedidos & Estorno')]"));
     await waitAndClick(driver, By.xpath("//button[contains(., 'Marcar Pronto')]"));
 
-    const toast = await driver.wait(until.elementLocated(By.css('.toast-banner.success')), TIMEOUT_MS);
-    assert.match(await toast.getText(), /Pronto para Retirada/);
+    const toastText = await waitForTextMatch(driver, By.css('.toast-banner.success'), /Pronto para Retirada/);
+    assert.match(toastText, /Pronto para Retirada/);
   });
 
   it('E2E-06 (Autorização RBAC): OPERADOR deve ver restrição RBAC em T2 e ser bloqueado (HTTP 403)', async () => {
@@ -199,8 +213,8 @@ describe('Suite E2E com Selenium WebDriver — PDV Cantina Unifor (React + Node.
     assert.equal(await opBadge.getText(), 'OPERADOR');
 
     await waitAndClick(driver, By.xpath("//button[contains(., 'Cadastro de Produtos')]"));
-    const rbacNotice = await driver.wait(until.elementLocated(By.css('.rbac-notice')), TIMEOUT_MS);
-    assert.match(await rbacNotice.getText(), /exigem perfil ADMIN/i);
+    const rbacText = await waitForTextMatch(driver, By.css('.rbac-notice'), /exigem perfil ADMIN/i);
+    assert.match(rbacText, /exigem perfil ADMIN/i);
 
     // Tenta enviar formulário como OPERADOR para validar bloqueio 403 do backend
     await driver.findElement(By.css('input[placeholder="Ex: SALG-09"]')).sendKeys('BLK-99');
@@ -209,7 +223,7 @@ describe('Suite E2E com Selenium WebDriver — PDV Cantina Unifor (React + Node.
     await driver.findElement(By.css('input[placeholder="4.20"]')).sendKeys('5');
     await waitAndClick(driver, By.xpath("//button[contains(., 'Cadastrar Produto no Cardápio (T2)')]"));
 
-    const errorBanner = await driver.wait(until.elementLocated(By.css('.toast-banner.error')), TIMEOUT_MS);
-    assert.match(await errorBanner.getText(), /Acesso negado/i);
+    const errorText = await waitForTextMatch(driver, By.css('.toast-banner.error'), /Acesso negado/i);
+    assert.match(errorText, /Acesso negado/i);
   });
 });
