@@ -107,6 +107,8 @@ describe('Suite E2E com Selenium WebDriver — PDV Cantina Unifor (React + Node.
     await waitAndClick(driver, By.css('button[type="submit"]'));
 
     const errBanner = await driver.wait(until.elementLocated(By.css('.toast-banner.error')), TIMEOUT_MS);
+    await driver.wait(until.elementIsVisible(errBanner), TIMEOUT_MS);
+    await driver.wait(async () => (await errBanner.getText()).trim().length > 0, TIMEOUT_MS);
     const errText = await errBanner.getText();
     assert.match(errText, /inválidos/i);
 
