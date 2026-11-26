@@ -122,3 +122,24 @@ $env:HEADLESS='false'; npm run test:e2e
 $env:SELENIUM_BROWSER='edge'; npm run test:e2e
 $env:E2E_BASE_URL='https://seu-app.vercel.app'; npm run test:e2e
 ```
+
+---
+
+## 8. Protótipo no Figma e Gestão no Trello
+
+### Protótipo de Interface (Figma)
+Link do arquivo editável: [PDV Cantina Unifor no Figma](https://www.figma.com/design/44OMUh9AJEVjDGEFCi4x6N)
+
+#### 01 — Login & Controle de Acesso (JWT + RBAC)
+![Tela de Login no Figma](docs/images/figma-01-login.png)
+
+#### 02 — Frente de Caixa (T1: Venda no PDV / Checkout)
+![Tela de PDV no Figma](docs/images/figma-02-pdv.png)
+
+#### 03 — Fila de Pedidos da Cozinha & Estorno (T5)
+![Tela de Fila de Pedidos no Figma](docs/images/figma-03-fila-pedidos.png)
+
+### Quadro Kanban (Trello — Equipe João Gabriel & Vinicius Lisboa)
+Link do quadro: [PDV Cantina Unifor no Trello](https://trello.com/b/Y8qh7txc/pdv-cantina-unifor-jo%C3%A3o-gabriel-vinicius-lisboa)
+
+![Quadro Trello da Equipe](docs/images/trello-kanban.png)
